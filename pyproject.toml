@@ -9,11 +9,11 @@ description = "Web application for graphical analysis of energy consumption from
 requires-python = ">=3.13"
 
 dependencies = [
-    "fastapi==0.165.1",
-    "uvicorn[standard]==0.55.0",
+    "fastapi==0.167.0",
+    "uvicorn[standard]==0.56.0",
     "pydantic==2.14.4",
     "aiosqlite==0.22.1",
-    "sqlalchemy[asyncio]==2.1.9",
+    "sqlalchemy[asyncio]==2.1.10",
     "python-multipart==0.0.34",
     "aiofiles==25.1.0",
     "httpx==0.29.0",
@@ -21,7 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "mypy==2.4.1",
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
