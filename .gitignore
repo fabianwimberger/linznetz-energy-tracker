@@ -76,3 +76,6 @@ static/vendor/fonts/
 
 # Browser session captures (often contain credentials)
 *.har
+
+# Documentation build
+/site/

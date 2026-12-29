@@ -1,3 +1,7 @@
+---
+icon: lucide/server
+---
+
 # Production Deployment
 
 The bundled `docker-compose.yml` is a minimal standalone setup. For
