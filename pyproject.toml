@@ -9,7 +9,7 @@ description = "Web application for graphical analysis of energy consumption from
 requires-python = ">=3.13"
 
 dependencies = [
-    "fastapi==0.168.3",
+    "fastapi==0.168.5",
     "uvicorn[standard]==0.58.0",
     "pydantic==2.14.4",
     "aiosqlite==0.22.1",
