@@ -1,3 +1,7 @@
+---
+icon: lucide/table
+---
+
 # CSV Format
 
 The importer auto-detects two formats based on headers:
