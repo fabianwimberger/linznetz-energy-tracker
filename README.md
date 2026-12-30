@@ -1,23 +1,21 @@
 # LinzNetz Energy Tracker
 
-[![CI](https://github.com/fabianwimberger/linznetz-energy-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/fabianwimberger/linznetz-energy-tracker/actions)
+[![CI](https://github.com/fabianwimberger/linznetz-energy-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/fabianwimberger/linznetz-energy-tracker/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/fabianwimberger/linznetz-energy-tracker/branch/main/graph/badge.svg)](https://codecov.io/gh/fabianwimberger/linznetz-energy-tracker)
 [![Docker](https://github.com/fabianwimberger/linznetz-energy-tracker/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/fabianwimberger/linznetz-energy-tracker/pkgs/container/linznetz-energy-tracker)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Disclaimer**: This is an independent, community-created project. It is **not affiliated with, endorsed by, or sponsored by Linz Netz GmbH**. "Linz Netz" and its associated logos are trademarks of Linz Netz GmbH. Use of the name is solely for identification and compatibility purposes. Use at your own risk.
+Self-hosted dashboard for the CSV exports of Austrian smart meters.
 
-Self-hosted dashboard for visualizing electricity consumption from Austrian
-smart meter (Smart Meter / Intelligenter Zähler) CSV exports. See the
-[documentation](https://fabianwimberger.github.io/linznetz-energy-tracker/) for
-configuration, portal auto-fetch, deployment and CSV format.
+**[Documentation](https://fabianwimberger.github.io/linznetz-energy-tracker/)** · [Releases](https://github.com/fabianwimberger/linznetz-energy-tracker/releases)
 
-| Desktop | Mobile |
-|---------|--------|
-| <img src="assets/screenshot-desktop.png" alt="Desktop dashboard with the daily view, a 90-day moving average and seasonal trends" width="720"> | <img src="assets/screenshot-mobile.png" alt="Mobile dashboard" width="260"> |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.gif">
+  <img alt="docker compose up in a terminal, then a CSV file is imported in the browser and the chart switches from daily to weekly and monthly totals" src="assets/demo-light.gif" width="100%">
+</picture>
 
-For live readings from a Smart Meter Adapter instead of CSV files, see
-[SMA Energy Tracker](https://github.com/fabianwimberger/sma-energy-tracker).
+> [!WARNING]
+> The app has no login. Keep it on your own network or put it [behind one](https://fabianwimberger.github.io/linznetz-energy-tracker/guide/deployment/).
 
 ## Quick Start
 
@@ -27,34 +25,27 @@ cd linznetz-energy-tracker
 docker compose up -d
 ```
 
-Open `http://localhost:8000` and upload a CSV. The pre-built image runs on AMD64
-and ARM64. See
-[Installation](https://fabianwimberger.github.io/linznetz-energy-tracker/getting-started/install/)
-for the standalone `docker run` command, image tags and building from source.
+Open `http://localhost:8000` and drop a CSV file under **Import**. [Installation](https://fabianwimberger.github.io/linznetz-energy-tracker/getting-started/install/) also covers `docker run` and building from source.
 
 ## How It Works
 
 ```mermaid
 flowchart LR
-    U[CSV upload] --> I[Import<br/>SHA-256 dedupe]
-    F[LinzNetz portal fetch<br/>optional] --> I
-    I --> DB[(SQLite<br/>readings + daily summary)]
-    DB --> A[Aggregation<br/>moving average, forecast]
-    A --> C[Charts]
+  U([CSV upload]):::ext --> I
+  F([Portal fetch]):::ext --> I
+  I[Import<br/>skip known files] --> DB
+  DB[(SQLite<br/>readings)]:::store --> A
+  A[Aggregate<br/>average and forecast] --> C([Charts]):::out
+  classDef default fill:#868d8614,stroke:#868d86
+  classDef ext stroke:#868d86,stroke-dasharray:4 3
+  classDef store fill:#c9822426,stroke:#c98224
+  classDef out fill:#c9822466,stroke:#c98224
 ```
 
-Each file is hashed on import, so uploading the same export twice is a no-op.
-Settings and portal credentials are environment variables; see
-[Configuration](https://fabianwimberger.github.io/linznetz-energy-tracker/guide/configuration/).
+Both export formats are detected. Files you already imported are skipped.
 
-## Deployment
-
-The app has no built-in authentication; put it behind a reverse proxy with auth
-before exposing it. See
-[Production deployment](https://fabianwimberger.github.io/linznetz-energy-tracker/guide/deployment/)
-and [CSV format](https://fabianwimberger.github.io/linznetz-energy-tracker/help/csv-format/).
+Independent project, not affiliated with Linz Netz GmbH.
 
 ## License
 
-MIT — see [LICENSE](LICENSE) and
-[Licenses](https://fabianwimberger.github.io/linznetz-energy-tracker/project/licenses/).
+[MIT](LICENSE). Third-party components are listed under [Licenses](https://fabianwimberger.github.io/linznetz-energy-tracker/project/licenses/).

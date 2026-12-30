@@ -2,37 +2,35 @@
 icon: lucide/table
 ---
 
-# CSV Format
+# CSV format
 
-The importer auto-detects two formats based on headers:
+The importer recognises two formats by their header line. Numbers use a decimal comma. The separator can be `;`, `,` or a tab.
 
-**Quarter-hourly** (one row per 15-minute interval)
+=== "15-minute readings"
 
-```
-Datum von;Datum bis;Energiemenge in kWh
-01.01.2025 00:00;01.01.2025 00:15;0,123
-...
-```
+    ```csv
+    Datum von;Datum bis;Energiemenge in kWh
+    01.01.2025 00:00;01.01.2025 00:15;0,123
+    ```
 
-**Daily summary** (one row per day)
+=== "Daily totals"
 
-```
-Datum;Energiemenge in kWh
-01.01.2025;12,345
-...
-```
-
-Decimal values use a comma as separator. The delimiter (`;` / `,` / tab) is
-auto-detected.
+    ```csv
+    Datum;Energiemenge in kWh
+    01.01.2025;12,345
+    ```
 
 ## Export
 
-`GET /api/export` downloads your data in the same format shown above, so the
-file can be re-imported (e.g. into a fresh instance) without any conversion.
+The **Export** buttons in the side panel download your data in the same two formats, so you can import it into a new installation.
+
+For scripts, use `GET /api/export`:
+
+```bash
+curl -o 2025.csv "http://localhost:8000/api/export?granularity=daily&from=2025-01-01&to=2025-12-31"
+```
 
 | Parameter | Values | Description |
 |---|---|---|
-| `granularity` | `raw` (default), `daily` | Quarter-hourly readings or the daily summary |
-| `from`, `to` | `YYYY-MM-DD` | Optional inclusive date range |
-
-Download links are also available in the sidebar under **Data Export**.
+| `granularity` | `raw` (default), `daily` | 15-minute readings or daily totals |
+| `from`, `to` | `YYYY-MM-DD` | Date range, both days included. Optional |

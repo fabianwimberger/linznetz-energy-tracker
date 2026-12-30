@@ -1,40 +1,55 @@
 ---
 icon: lucide/house
+hide:
+  - navigation
+  - toc
+  - path
 ---
 
-# LinzNetz Energy Tracker
+<div class="hero" markdown>
+<div class="hero__text" markdown>
 
-> **Disclaimer**: This is an independent, community-created project. It is **not affiliated with, endorsed by, or sponsored by Linz Netz GmbH**. "Linz Netz" and its associated logos are trademarks of Linz Netz GmbH. Use of the name is solely for identification and compatibility purposes. Use at your own risk.
+# See where your electricity goes
 
-A self-hosted dashboard for visualizing electricity consumption from Austrian
-smart meter (Smart Meter / Intelligenter Zähler) CSV exports.
+Drop the CSV export from your Austrian smart meter into a self-hosted dashboard. Daily, weekly, monthly and yearly charts, stored on your own machine.
 
-For live readings from a Smart Meter Adapter instead of CSV files, see
-[SMA Energy Tracker](https://github.com/fabianwimberger/sma-energy-tracker).
+[Get started](getting-started/install.md){ .md-button .md-button--primary }
+[How it works](guide/how-it-works.md){ .md-button }
 
-## Background
+</div>
+<div class="hero__media">
+<video class="only-light" src="assets/demo-light.mp4" poster="assets/poster-light.webp" autoplay muted loop playsinline controls aria-label="docker compose up in a terminal, then a CSV file is imported in the browser and the chart switches from daily to weekly and monthly totals"></video>
+<video class="only-dark" src="assets/demo-dark.mp4" poster="assets/poster-dark.webp" autoplay muted loop playsinline controls aria-label="docker compose up in a terminal, then a CSV file is imported in the browser and the chart switches from daily to weekly and monthly totals"></video>
+</div>
+</div>
 
-Austrian grid operators (Netzbetreiber) provide smart-meter data as raw CSV
-files — either quarter-hourly intervals or daily totals. These exports are
-accurate, but spotting trends or comparing seasons in a spreadsheet is tedious.
-LinzNetz Energy Tracker imports the CSVs and gives you interactive charts with
-moving averages and simple forecasts.
+<div class="grid cards" markdown>
 
-| Desktop | Mobile |
-|---------|--------|
-| <img src="assets/screenshot-desktop.png" alt="Desktop dashboard with the daily view, a 90-day moving average and seasonal trends" width="720"> | <img src="assets/screenshot-mobile.png" alt="Mobile dashboard" width="260"> |
+-   :lucide-chart-column: **Five views**
 
-## Features
+    ---
 
-- **Quarter-hourly raw view** with your average daily load pattern overlaid
-- **Daily / weekly / monthly / yearly** aggregations with moving averages
-- **Simple linear forecast** for the current week, month, or year
-- **Duplicate import detection** via SHA-256 hashing
-- **Handles both formats** from Austrian grid operators:
-  - `Datum von / Datum bis / Energiemenge in kWh` (quarter-hourly)
-  - `Datum / Energiemenge in kWh` (daily)
-- **CSV export** — download quarter-hourly or daily data, re-importable as-is
-- **SQLite** — no external database required
+    Single days in 15-minute steps, or totals by day, week, month and year.
+
+-   :lucide-trending-up: **Trend and forecast**
+
+    ---
+
+    A moving average over every view, and a projection for the running week, month or year.
+
+-   :lucide-file-check: **Import once**
+
+    ---
+
+    Both export formats are detected, and a file you already imported is skipped.
+
+-   :lucide-database: **One container**
+
+    ---
+
+    Data stays in a SQLite file. No external database, no account.
+
+</div>
 
 ## Quick start
 
@@ -44,33 +59,27 @@ cd linznetz-energy-tracker
 docker compose up -d
 ```
 
-Open `http://localhost:8000` and upload a CSV. The pre-built image runs on AMD64
-and ARM64. See [Installation](getting-started/install.md) for the standalone
-`docker run` command, image tags and building from source.
+Open `http://localhost:8000` and drop a CSV file under **Import**.
 
-## How it works
+!!! warning "No login"
 
-```mermaid
-flowchart LR
-    U[CSV upload] --> I[Import<br/>SHA-256 dedupe]
-    F[LinzNetz portal fetch<br/>optional] --> I
-    I --> DB[(SQLite<br/>readings + daily summary)]
-    DB --> A[Aggregation<br/>moving average, forecast]
-    A --> C[Charts]
-```
+    Anyone who can reach the app can read and import data. Keep it on your own network or put it [behind a login](guide/deployment.md).
 
-Each file is hashed on import, so uploading the same export twice is a no-op.
-Quarter-hourly readings are stored as-is and rolled up into a daily summary
-table that the daily, weekly, monthly, and yearly views read from. See
-[How it works](guide/how-it-works.md).
+## A closer look
 
-## Documentation
+=== "Month"
 
-- [Installation](getting-started/install.md)
-- [How it works](guide/how-it-works.md)
-- [Configuration](guide/configuration.md)
-- [Production deployment](guide/deployment.md)
-- [CSV format](help/csv-format.md)
-- [Contributing](project/contributing.md)
-- [Security](project/security.md)
-- [Licenses](project/licenses.md)
+    ![Monthly totals with a moving average](assets/monthly-light.webp#only-light)
+    ![Monthly totals with a moving average](assets/monthly-dark.webp#only-dark)
+
+=== "Single day"
+
+    ![One day in 15-minute steps next to the average day](assets/raw-light.webp#only-light)
+    ![One day in 15-minute steps next to the average day](assets/raw-dark.webp#only-dark)
+
+=== "Phone"
+
+    ![The dashboard on a phone](assets/phone-light.webp#only-light){ .phone }
+    ![The dashboard on a phone](assets/phone-dark.webp#only-dark){ .phone }
+
+<p class="fine">Screenshots show generated data. Independent project, not affiliated with Linz Netz GmbH.</p>

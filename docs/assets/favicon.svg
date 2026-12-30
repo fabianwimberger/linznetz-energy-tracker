@@ -1,0 +1,19 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="meterGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2933f"/>
+      <stop offset="100%" stop-color="#c9a227"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="32" height="32" rx="7" fill="#16130f"/>
+
+  <g transform="translate(4 4)" fill="none" stroke="url(#meterGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9.4"/>
+    <line x1="12" y1="3.2" x2="12" y2="5.2"/>
+    <line x1="4.85" y1="7.5" x2="6.6" y2="8.5"/>
+    <line x1="19.15" y1="7.5" x2="17.4" y2="8.5"/>
+    <line x1="12" y1="12" x2="17.2" y2="6.6"/>
+    <circle cx="12" cy="12" r="1.5" fill="url(#meterGradient)" stroke="none"/>
+  </g>
+</svg>
