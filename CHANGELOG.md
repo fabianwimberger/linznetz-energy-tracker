@@ -5,6 +5,23 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.7.3] - 2026-12-30
+
+Updates the web server, upload and database libraries. Existing data works unchanged.
+
+### Dependencies
+
+- fastapi 0.162.0 → 0.168.5, uvicorn 0.54.0 → 0.58.0.
+- pydantic 2.14.2 → 2.14.4, sqlalchemy 2.1.6 → 2.1.10.
+- python-multipart 0.0.32 → 0.0.37, httpx 0.28.1 → 0.29.0.
+- uv 0.13.5 → 0.14.0 in the build image.
+
+### Documentation & Links
+
+- [README](https://github.com/fabianwimberger/linznetz-energy-tracker#readme)
+- [Documentation](https://fabianwimberger.github.io/linznetz-energy-tracker/)
+- [Full changelog](https://github.com/fabianwimberger/linznetz-energy-tracker/compare/v1.7.2...v1.7.3)
+
 ## [v1.7.2] - 2026-11-02
 
 Imports both passes of the repeated autumn hour, and a day with a DST change is no longer fetched again.
