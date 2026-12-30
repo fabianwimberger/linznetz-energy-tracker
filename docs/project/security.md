@@ -18,4 +18,4 @@ Traefik override example.
 Portal credentials (`LINZNETZ_USERNAME` and `LINZNETZ_PASSWORD`) live only in the
 container's environment; they are not persisted to disk or the database. Use the
 portal auto-fetch only with your own account and check the portal's terms of use
-first; see [Configuration](../guide/configuration.md#auto-fetch-from-the-linznetz-portal).
+first; see [Configuration](../guide/configuration.md#portal-fetch).

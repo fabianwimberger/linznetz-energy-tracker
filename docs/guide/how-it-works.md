@@ -4,29 +4,40 @@ icon: lucide/workflow
 
 # How it works
 
+Every reading takes the same path, whether you upload a file or fetch it from the portal.
+
 ```mermaid
-flowchart LR
-    U[CSV upload] --> I[Import<br/>SHA-256 dedupe]
-    F[LinzNetz portal fetch<br/>optional] --> I
-    I --> DB[(SQLite<br/>readings + daily summary)]
-    DB --> A[Aggregation<br/>moving average, forecast]
-    A --> C[Charts]
+flowchart TB
+  U([CSV upload]):::ext --> I
+  F([Portal fetch]):::ext --> I
+  I[Import<br/>detect format, skip known files] --> DB
+  DB[(SQLite<br/>readings and daily totals)]:::store --> A
+  A[Aggregate<br/>average and forecast] --> C([Charts]):::out
+  DB --> X([CSV export]):::out
+  classDef ext stroke:#868d86,stroke-dasharray:4 3
+  classDef store fill:#c9822426,stroke:#c98224
+  classDef out fill:#c9822466,stroke:#c98224
 ```
 
-Each file is hashed on import, so uploading the same export twice is a no-op.
-Quarter-hourly readings are stored as-is and rolled up into a daily summary
-table that the daily, weekly, monthly, and yearly views read from.
+1.  **Import.** The file's SHA-256 hash is compared with earlier imports, so the same export never counts twice.
+2.  **Store.** 15-minute readings are kept as they are and summed into daily totals.
+3.  **Aggregate.** Weekly, monthly and yearly views are built from the daily totals.
 
-The optional **Fetch latest from LinzNetz** button downloads missing
-quarter-hourly CSVs from the portal and runs them through the same import path.
-See [Auto-fetch from the LinzNetz portal](configuration.md#auto-fetch-from-the-linznetz-portal).
+## Fetching from the portal
 
-## Views and exports
+```mermaid
+sequenceDiagram
+  actor You
+  participant App
+  participant Portal as LinzNetz portal
+  You->>App: Fetch latest
+  App->>App: Find days with missing readings
+  App->>Portal: Log in
+  loop Each missing day
+    App->>Portal: Request the CSV
+    Portal-->>App: 15-minute readings
+  end
+  App-->>You: Imported and skipped days
+```
 
-- Quarter-hourly raw view with the average daily load pattern overlaid
-- Daily, weekly, monthly and yearly aggregations with moving averages
-- Simple linear forecast for the current week, month or year
-- CSV export of quarter-hourly or daily data, re-importable as-is
-
-Accepted formats and export parameters are documented in
-[CSV format](../help/csv-format.md).
+Days that are only partly published are fetched again next time, until they are complete.

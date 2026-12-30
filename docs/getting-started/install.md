@@ -4,46 +4,65 @@ icon: lucide/download
 
 # Installation
 
-## Docker Compose
+You need Docker. The image runs on AMD64 and ARM64.
 
-```bash
-git clone https://github.com/fabianwimberger/linznetz-energy-tracker.git
-cd linznetz-energy-tracker
-docker compose up -d
-```
+## 1. Start the app
 
-Open `http://localhost:8000` and upload a CSV.
+=== "Docker Compose"
 
-The pre-built image runs on AMD64 and ARM64. Tags: `latest`, `main`, `vX.Y.Z`,
-`vX.Y`, `vX`, and the short commit SHA.
+    ```bash
+    git clone https://github.com/fabianwimberger/linznetz-energy-tracker.git
+    cd linznetz-energy-tracker
+    docker compose up -d
+    ```
 
-## Docker run
+=== "Docker run"
 
-```bash
-docker run -d \
-  --name linznetz-energy-tracker \
-  --restart unless-stopped \
-  -p 8000:8000 \
-  -v linznetz-energy-tracker-data:/app/data \
-  -e TZ=Europe/Vienna \
-  ghcr.io/fabianwimberger/linznetz-energy-tracker:latest
-```
+    ```bash
+    docker run -d \
+      --name linznetz-energy-tracker \
+      --restart unless-stopped \
+      -p 8000:8000 \ # (1)!
+      -v linznetz-energy-tracker-data:/app/data \ # (2)!
+      -e TZ=Europe/Vienna \
+      ghcr.io/fabianwimberger/linznetz-energy-tracker:latest
+    ```
 
-The SQLite database and upload staging live in `/app/data`. Environment
-variables and portal auto-fetch credentials are described in
-[Configuration](../guide/configuration.md).
+    1.  Change the first number if port 8000 is taken.
+    2.  The database lives here. Back up this volume.
 
-## Build from source
+=== "From source"
 
-```bash
-cp docker-compose.override.yml.example docker-compose.override.yml
-make build
-make up
-```
+    ```bash
+    cp docker-compose.override.yml.example docker-compose.override.yml
+    make build
+    make up
+    ```
 
-## First start
+With Compose, the container is up when the output ends like this:
 
-Upload a CSV export under **Upload**. Accepted CSV layouts and the export
-endpoint are described in [CSV format](../help/csv-format.md). The app has no
-built-in authentication; before exposing it, see
-[Production deployment](../guide/deployment.md).
+![Terminal output of docker compose up -d: network and volume created, container started](../assets/start-light.webp#only-light)
+![Terminal output of docker compose up -d: network and volume created, container started](../assets/start-dark.webp#only-dark)
+
+## 2. Import your data
+
+Open `http://localhost:8000` and drop the CSV export from the grid operator's portal under **Import**. Both formats are [detected automatically](../help/csv-format.md).
+
+<figure markdown="span">
+  ![Dashboard with the import area on the right](../assets/dashboard-light.webp#only-light)
+  ![Dashboard with the import area on the right](../assets/dashboard-dark.webp#only-dark)
+  <figcaption>Daily view after importing three years of data</figcaption>
+</figure>
+
+## 3. Fetch new days automatically <small>optional</small>
+
+To use the **Fetch latest from LinzNetz** button, set your portal login first. See [Configuration](../guide/configuration.md#portal-fetch).
+
+??? info "Image tags"
+
+    | Tag | Points to |
+    |---|---|
+    | `latest` | Newest release |
+    | `1.7.2`, `1.7`, `1` | A release, its minor or its major line |
+    | `main` | Current state of the main branch |
+    | short commit SHA | One exact build |
