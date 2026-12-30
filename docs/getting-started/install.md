@@ -63,6 +63,6 @@ To use the **Fetch latest from LinzNetz** button, set your portal login first. S
     | Tag | Points to |
     |---|---|
     | `latest` | Newest release |
-    | `1.7.2`, `1.7`, `1` | A release, its minor or its major line |
+    | `1.7.3`, `1.7`, `1` | A release, its minor or its major line |
     | `main` | Current state of the main branch |
     | short commit SHA | One exact build |
